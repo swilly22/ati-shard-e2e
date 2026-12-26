@@ -1,3 +1,6 @@
+from calc import gamma
+
+
 def add(a, b):
     return a + b
 
@@ -7,7 +10,7 @@ def mul(a, b):
 
 
 def scaled(x):
-    return mul(x, 2)
+    return gamma.clamp(mul(x, 2), -100, 100)
 
 
 def total(xs):
