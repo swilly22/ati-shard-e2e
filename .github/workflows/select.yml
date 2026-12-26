@@ -1,0 +1,29 @@
+name: select
+on:
+  pull_request:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - id: sharded
+        uses: FalkorDB/auryn-test-impact@feat/sharded-recording
+        with:
+          comment: false
+      - id: single
+        uses: FalkorDB/auryn-test-impact@feat/sharded-recording
+        with:
+          graph: single
+          comment: false
+      - env:
+          A: ${{ steps.sharded.outputs.tests }}
+          B: ${{ steps.single.outputs.tests }}
+          SA: ${{ steps.sharded.outputs.summary }}
+          SB: ${{ steps.single.outputs.summary }}
+        run: |
+          echo "SHARDED: $SA :: $A"
+          echo "SINGLE:  $SB :: $B"
+          [ "$A" = "$B" ] && echo "SAME SELECTION" || { echo "DIFFERENT SELECTION"; exit 1; }

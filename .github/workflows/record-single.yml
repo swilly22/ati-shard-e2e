@@ -1,0 +1,22 @@
+name: record-single
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: auryn-single
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pytest-cov
+      - uses: FalkorDB/auryn-test-impact@feat/sharded-recording
+        with:
+          graph: single

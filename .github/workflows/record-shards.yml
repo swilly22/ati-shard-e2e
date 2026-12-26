@@ -1,0 +1,38 @@
+name: record-shards
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: auryn-record
+  cancel-in-progress: false
+jobs:
+  shard:
+    strategy:
+      matrix:
+        include:
+          - { name: alpha, args: "-m alpha" }
+          - { name: beta, args: "-m beta" }
+          - { name: rest, args: "-m 'not alpha and not beta'" }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pytest-cov
+      - uses: FalkorDB/auryn-test-impact@feat/sharded-recording
+        with:
+          shard: ${{ matrix.name }}
+          shard-args: ${{ matrix.args }}
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: FalkorDB/auryn-test-impact@feat/sharded-recording
+        with:
+          merge: true
+          shards: alpha beta rest
