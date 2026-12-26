@@ -8,12 +8,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install pytest pytest-cov pytest-forked falkordb-auryn==1.9.11
-      - run: PYTEST_ADDOPTS="--forked -m alpha" python -m pytest -p no:cacheprovider --cov=. --cov-context=test --cov-report= --junitxml=j.xml -q tests/test_alpha.py; cat j.xml
-      - run: |
-          printf 'tests/test_alpha.py::test_total\ntests/test_alpha.py::test_total_empty\n' > /tmp/t
-          PYTEST_ADDOPTS="--forked -m alpha" auryn coverage collect --path . --tests /tmp/t --save /tmp/s -v || true
-          ls /tmp/s; cat /tmp/s/junit.xml; python -c "import json;d=json.load(open('/tmp/s/auryn-recording.json'));print({k:v for k,v in d.items() if k!='listed'})"
-          PYTEST_ADDOPTS="--forked -m alpha" auryn coverage collect --path . --save /tmp/s2 || true
-          cat /tmp/s2/junit.xml
-          PYTEST_ADDOPTS="-m alpha" auryn coverage collect --path . --tests /tmp/t --save /tmp/s3; cat /tmp/s3/junit.xml
+      - run: pip install pytest pytest-cov pytest-forked && pip list | grep -i pytest
+      - run: python -m pytest --forked -q -m alpha -p no:cov tests/test_alpha.py || true
+      - run: pip install "pytest<9" && pip list | grep -i pytest && python -m pytest --forked -q -m alpha tests/test_alpha.py --cov=. --cov-context=test || true
