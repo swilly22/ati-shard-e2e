@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "pytest<9" pytest-cov
-      - uses: FalkorDB/auryn-test-impact@bac94a89dc5289e774fe400058b74e47edea3b5c
+      - uses: FalkorDB/auryn-test-impact@f31cb67825a4f7af2400f03d357c5aa722e2e660
         with:
           graph: single
           jobs: 2
