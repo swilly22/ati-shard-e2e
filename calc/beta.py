@@ -3,7 +3,7 @@ def concat(a, b):
 
 
 def upper(s):
-    return s.upper().strip()
+    return s.strip().upper()
 
 
 def shout(s):
