@@ -9,21 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - id: sharded
-        uses: FalkorDB/auryn-test-impact@feat/sharded-recording
-        with:
-          comment: false
+      - env:
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          echo "EVENT_BASE: $EVENT_BASE"
+          echo "MERGED_ONTO: $(git cat-file commit HEAD | sed -n 's/^parent //p' | head -1)"
       - id: single
-        uses: FalkorDB/auryn-test-impact@feat/sharded-recording
+        uses: FalkorDB/auryn-test-impact@86eb09620c923cfc3a4aef409d50d4aba972a0e3
         with:
           graph: single
           comment: false
       - env:
-          A: ${{ steps.sharded.outputs.tests }}
           B: ${{ steps.single.outputs.tests }}
-          SA: ${{ steps.sharded.outputs.summary }}
           SB: ${{ steps.single.outputs.summary }}
-        run: |
-          echo "SHARDED: $SA :: $A"
-          echo "SINGLE:  $SB :: $B"
-          [ "$A" = "$B" ] && echo "SAME SELECTION" || { echo "DIFFERENT SELECTION"; exit 1; }
+        run: echo "SELECTED: $SB :: $B"

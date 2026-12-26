@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "pytest<9" pytest-cov
-      - uses: FalkorDB/auryn-test-impact@feat/sharded-recording
+      - uses: FalkorDB/auryn-test-impact@86eb09620c923cfc3a4aef409d50d4aba972a0e3
         with:
           graph: single
           jobs: 2
