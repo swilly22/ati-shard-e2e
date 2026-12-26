@@ -1,5 +1,5 @@
 def concat(a, b):
-    return a + b
+    return (a or "") + (b or "")
 
 
 def upper(s):
