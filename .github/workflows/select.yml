@@ -15,7 +15,7 @@ jobs:
           echo "EVENT_BASE: $EVENT_BASE"
           echo "MERGED_ONTO: $(git cat-file commit HEAD | sed -n 's/^parent //p' | head -1)"
       - id: single
-        uses: FalkorDB/auryn-test-impact@86eb09620c923cfc3a4aef409d50d4aba972a0e3
+        uses: FalkorDB/auryn-test-impact@2c2d3b38975f47fddca2f9324ac9ada031f06200
         with:
           graph: single
           comment: false
