@@ -15,6 +15,7 @@ def scaled(x):
 
 def total(xs):
     out = 0
+    xs = list(xs)
     for x in xs:
         out = add(out, x)
     return out

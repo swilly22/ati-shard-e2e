@@ -20,3 +20,4 @@ jobs:
       - uses: FalkorDB/auryn-test-impact@feat/sharded-recording
         with:
           graph: single
+          jobs: 2

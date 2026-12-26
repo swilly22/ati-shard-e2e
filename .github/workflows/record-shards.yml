@@ -12,20 +12,21 @@ jobs:
     strategy:
       matrix:
         include:
-          - { name: alpha, args: "-m alpha" }
-          - { name: beta, args: "-m beta" }
-          - { name: rest, args: "-m 'not alpha and not beta'" }
+          - { name: alpha, args: "--forked -m alpha" }
+          - { name: beta, args: "--forked -m beta" }
+          - { name: rest, args: "--forked -m 'not alpha and not beta'" }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install pytest pytest-cov
+      - run: pip install pytest pytest-cov pytest-forked
       - uses: FalkorDB/auryn-test-impact@feat/sharded-recording
         with:
           shard: ${{ matrix.name }}
           shard-args: ${{ matrix.args }}
+          jobs: 2
   merge:
     needs: shard
     runs-on: ubuntu-latest
