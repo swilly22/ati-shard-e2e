@@ -5,25 +5,39 @@ permissions:
   contents: read
   actions: write
 jobs:
-  select:
+  sharded:
     runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.a.outputs.tests }}
+      summary: ${{ steps.a.outputs.summary }}
     steps:
       - uses: actions/checkout@v6
-      - id: sharded
+      - id: a
         uses: FalkorDB/auryn-test-impact@feat/sharded-recording
         with:
           comment: false
-      - id: single
+  single:
+    runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.b.outputs.tests }}
+      summary: ${{ steps.b.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: b
         uses: FalkorDB/auryn-test-impact@feat/sharded-recording
         with:
           graph: single
           comment: false
+  compare:
+    needs: [sharded, single]
+    runs-on: ubuntu-latest
+    steps:
       - env:
-          A: ${{ steps.sharded.outputs.tests }}
-          B: ${{ steps.single.outputs.tests }}
-          SA: ${{ steps.sharded.outputs.summary }}
-          SB: ${{ steps.single.outputs.summary }}
+          A: ${{ needs.sharded.outputs.tests }}
+          B: ${{ needs.single.outputs.tests }}
+          SA: ${{ needs.sharded.outputs.summary }}
+          SB: ${{ needs.single.outputs.summary }}
         run: |
           echo "SHARDED: $SA :: $A"
           echo "SINGLE:  $SB :: $B"
-          [ "$A" = "$B" ] && echo "SAME SELECTION" || { echo "DIFFERENT SELECTION"; exit 1; }
+          if [ "$A" = "$B" ]; then echo "SAME SELECTION"; else echo "DIFFERENT SELECTION"; exit 1; fi

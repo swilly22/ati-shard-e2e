@@ -2,7 +2,7 @@ from calc import gamma
 
 
 def add(a, b):
-    return a + b
+    return b + a
 
 
 def mul(a, b):
