@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install pytest pytest-cov
+      - run: pip install "pytest<9" pytest-cov
       - uses: FalkorDB/auryn-test-impact@feat/sharded-recording
         with:
           graph: single
