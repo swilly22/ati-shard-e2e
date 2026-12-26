@@ -22,4 +22,5 @@ jobs:
       - env:
           B: ${{ steps.single.outputs.tests }}
           SB: ${{ steps.single.outputs.summary }}
-        run: echo "SELECTED: $SB :: $B"
+        run: |
+          echo "SELECTED: $SB :: $B"
